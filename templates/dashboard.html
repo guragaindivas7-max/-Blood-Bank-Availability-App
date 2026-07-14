@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="text-danger">
+            📊 Blood Bank Dashboard
+        </h2>
+
+        <span class="badge bg-danger fs-6">
+            Admin Overview
+        </span>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row">
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card shadow border-0 bg-danger text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>🏥 Blood Banks</h5>
+
+                    <h1>{{ total_bloodbanks }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card shadow border-0 bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>❤️ Donors</h5>
+
+                    <h1>{{ total_donors }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card shadow border-0 bg-primary text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>📋 Requests</h5>
+
+                    <h1>{{ total_requests }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card shadow border-0 bg-warning">
+
+                <div class="card-body text-center">
+
+                    <h5>🩸 Total Units</h5>
+
+                    <h1>{{ total_units }}</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+
+    <div class="card shadow border-0 mb-5">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4 class="mb-0">
+
+                📈 Blood Availability by Blood Group
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="bloodChart" height="100"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Requests -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4 class="mb-0">
+
+                📋 Recent Blood Requests
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-danger">
+
+                        <tr>
+
+                            <th>Patient</th>
+                            <th>Blood Group</th>
+                            <th>Hospital</th>
+                            <th>City</th>
+                            <th>Contact</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for request in recent_requests %}
+
+                        <tr>
+
+                            <td>{{ request.patient_name }}</td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+
+                                    {{ request.blood_group }}
+
+                                </span>
+
+                            </td>
+
+                            <td>{{ request.hospital }}</td>
+
+                            <td>{{ request.city }}</td>
+
+                            <td>{{ request.contact }}</td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+                                No blood requests available.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels = {{ chart_labels|safe }};
+const data = {{ chart_data|safe }};
+
+new Chart(document.getElementById("bloodChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [
+
+            {
+
+                label: "Available Blood Units",
+
+                data: data,
+
+                backgroundColor: [
+
+                    "#dc3545",
+                    "#198754",
+                    "#0d6efd",
+                    "#ffc107",
+                    "#6f42c1",
+                    "#fd7e14",
+                    "#20c997",
+                    "#6c757d"
+
+                ],
+
+                borderWidth: 1
+
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: true
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

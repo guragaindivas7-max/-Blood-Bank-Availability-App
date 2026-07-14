@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Blood Donors
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="text-danger mb-4">
+        ❤️ Blood Donors
+    </h2>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-md-5">
+
+                        <select
+                            name="blood_group"
+                            class="form-select">
+
+                            <option value="">
+                                All Blood Groups
+                            </option>
+
+                            {% for value,label in blood_groups %}
+
+                            <option
+                                value="{{ value }}"
+                                {% if selected_group == value %}
+                                selected
+                                {% endif %}
+                            >
+
+                                {{ label }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-5">
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="city"
+                            placeholder="Enter City"
+                            value="{{ selected_city }}">
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <button class="btn btn-danger w-100">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-danger">
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Blood Group</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Last Donation</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for donor in donors %}
+
+                <tr>
+
+                    <td>{{ donor.name }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+
+                            {{ donor.blood_group }}
+
+                        </span>
+
+                    </td>
+
+                    <td>{{ donor.phone }}</td>
+
+                    <td>{{ donor.city }}</td>
+
+                    <td>{{ donor.last_donation }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="text-center">
+
+                        No donors found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

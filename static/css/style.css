@@ -1,0 +1,20 @@
+body{
+    background:#f5f5f5;
+}
+
+.navbar{
+    font-size:18px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+footer{
+    margin-top:60px;
+}
+
+table{
+    vertical-align:middle;
+}

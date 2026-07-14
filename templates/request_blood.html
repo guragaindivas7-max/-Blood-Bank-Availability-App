@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Request Blood
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-danger text-white text-center">
+                    <h3>🩸 Request Blood</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Patient Name</label>
+                            {{ form.patient_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Blood Group</label>
+                            {{ form.blood_group }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Hospital</label>
+                            {{ form.hospital }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">City</label>
+                            {{ form.city }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            {{ form.contact }}
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100">
+                            Submit Request
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ bloodbank.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Blood Bank Information -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-danger text-white">
+
+            <h2 class="mb-0">
+                🏥 {{ bloodbank.name }}
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>📍 City</strong><br>
+                        {{ bloodbank.city }}
+                    </p>
+
+                    <p>
+                        <strong>🏠 Address</strong><br>
+                        {{ bloodbank.address }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>📞 Phone</strong><br>
+                        {{ bloodbank.phone }}
+                    </p>
+
+                    <p>
+                        <strong>✉ Email</strong><br>
+                        {{ bloodbank.email }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Blood Stock -->
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+
+            <h3 class="mb-0">
+                🩸 Available Blood Stock
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered">
+
+                    <thead class="table-danger">
+
+                        <tr>
+
+                            <th>Blood Group</th>
+                            <th>Units Available</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for stock in stocks %}
+
+                        <tr>
+
+                            <td>
+
+                                <span class="badge bg-danger fs-6">
+
+                                    {{ stock.blood_group }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ stock.units_available }}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="2" class="text-center">
+
+                                No Blood Stock Available.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="mt-4 d-grid gap-2 d-md-flex">
+
+                <a href="{% url 'request_blood' %}"
+                   class="btn btn-danger">
+
+                    ❤️ Request Blood
+
+                </a>
+
+                <a href="{% url 'bloodbanks' %}"
+                   class="btn btn-secondary">
+
+                    ← Back to Blood Banks
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
